@@ -1,7 +1,6 @@
 /**
  * Cicla entre as instruções, pedindo a próxima até que o programa termine
  */
-
 import Disassembler from "./Disassembler";
 import { isJogando, isProximoInput, setProximoInput } from "./Inputs";
 import { getPos } from "./Memoria";

@@ -74,6 +74,9 @@ function App() {
 
       if (!isApertando()) {
         switch (event.key) {
+          case 'Escape':
+            if (debug) handleDebug();
+            break;
           case 'p':
             ToggleJogando();
             break;
@@ -145,6 +148,7 @@ function App() {
             timers={timers}
             instrucao={instrucao}
             fps={fps}
+            onClose={handleDebug}
           />
         )
       }

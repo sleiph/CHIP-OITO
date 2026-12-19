@@ -13,37 +13,16 @@ cd CHIP-OITO
 
 ```shell
 npm install
+npm run dev
 ```
 
 ```shell
-npm run dev
+npm run build
 ```
 
 O servidor fica ativo na [porta 5173](http://localhost:5173/).
 
 Arquivos binários pra testes podem ser encontrados na [documentação](./documentacao).
-
-
-## Fazer
-
-* Arrumar a função 8XY6.
-* Fazer o emulador passar nos testes avançados (10 a 24).
-* arrumar o FPS
-* Melhorar a tela de apresentação
-* melhorar o teclado virtual pra celular
-* (Pong) as vezes o som não toca
-* tá meio rápido demais agora, padronizar a velocidade
-* (Tetris) o jogo trava quando o usuário aperta alguma tecla
-* revisar os atalhos de teclado
-* remover todos esses 'any'
-
-
-### Extras
-
-* adicionar uma rom de demonstração (sem direitos autorais de ninguém)
-* Poder mudar o valor de qualquer registrador a qualquer momento
-* Mostrar pro usuário um pseudo-código das instruções no cartucho
-* adicionar uma interface de debug, com breakpoints e step-through
 
 
 ## Referências
@@ -62,6 +41,35 @@ Arquivos binários pra testes podem ser encontrados na [documentação](./docume
 2. Aplicação [instrução por instrução](/documentacao/roms/pong/pong-instr.md) da tabela de opcodes em alguns [roms de CHIP-8](/roms).
 3. Estudo de prática das roms rodando em um [emulador de terceiros](https://github.com/massung/CHIP-8), que possui um sistema de debug.
 
+
 ## Créditos
 
 Som por [qubodup](https://freesound.org/people/qubodup/sounds/67619/).
+
+
+## Fazer
+
+### Bugs
+
+* parece que toda vez que reinicia a ROM, a velocidade de execução aumenta
+* bem suspeito o FPS estar sempre travado em 60
+* Arrumar a função 8XY6.
+* Fazer o emulador passar nos testes avançados (10 a 24).
+* (Pong) as vezes o som não toca
+* (Tetris) o jogo trava quando o usuário aperta alguma tecla
+
+
+### Melhorias
+
+* melhorar o teclado virtual pra celular
+* remover todos esses 'any'
+* dependendo da ROM carregada, mostrar as teclas vinculadas
+* melhorar a documentação das duas ROMs
+
+
+### Extras
+
+* adicionar uma rom de demonstração (sem direitos autorais de ninguém)
+* Poder mudar o valor de qualquer registrador a qualquer momento
+* Mostrar pro usuário um pseudo-código das instruções no cartucho
+* adicionar uma interface de debug, com breakpoints e step-through
