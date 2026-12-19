@@ -32,7 +32,6 @@ function App() {
   const [ajuda, setAjuda] = useState(false);
   const [debug, setDebug] = useState(false);
   const [disable, setDisable] = useState(false);
-  const [passar, setPassar] = useState(0);
   const [fps, setFps] = useState(0);
   const fpsRef = useRef(0); //atualiza o fps
   const lastfpsRef = useRef(performance.now());
@@ -65,6 +64,14 @@ function App() {
   useEffect(() => {
     // ouve o teclado
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (ajuda) {
+        if (event.key === 'Escape' || event.key.toLowerCase() === 'h') {
+          event.preventDefault();
+          handleAjuda();
+        }
+        return;
+      }
+
       if (!isApertando()) {
         switch (event.key) {
           case 'p':
@@ -89,6 +96,7 @@ function App() {
       Teclou(event.key);
     };
     const handleKeyUp = (event: KeyboardEvent) => {
+      if (ajuda) return;
       Soltou(event.key);
     };
 
@@ -140,7 +148,7 @@ function App() {
           />
         )
       }
-      { ajuda && ( <Ajuda passar={passar} setPassar={setPassar} /> ) }
+      { ajuda && ( <Ajuda onClose={handleAjuda} /> ) }
     </Container>
   )
 }
