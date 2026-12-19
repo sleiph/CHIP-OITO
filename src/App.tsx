@@ -64,7 +64,7 @@ function App() {
 
   useEffect(() => {
     // ouve o teclado
-    window.addEventListener('keydown', (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (!isApertando()) {
         switch (event.key) {
           case 'p':
@@ -87,10 +87,18 @@ function App() {
       if (event.key === 'ArrowRight')
         setProximoInput(true);
       Teclou(event.key);
-    });
-    window.addEventListener('keyup', (event) => {
+    };
+    const handleKeyUp = (event: KeyboardEvent) => {
       Soltou(event.key);
-    });
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+    };
   }, [ajuda, debug]);
 
   useEffect(() => {
