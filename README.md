@@ -4,7 +4,7 @@ Emulador de [CHIP-8](https://en.wikipedia.org/wiki/CHIP-8), criado em javaScript
 
 
 ## Instruções
-Precisa do Node e NPM pra rodar, versão mais atual possível (04-02-2022).
+Precisa do Node e NPM pra rodar.
 
 ```shell
 git clone https://github.com/sleiph/CHIP-OITO.git
@@ -22,7 +22,9 @@ npm run build
 
 O servidor fica ativo na [porta 5173](http://localhost:5173/).
 
-Arquivos binários pra testes podem ser encontrados na [documentação](./documentacao).
+Arquivos binários pra debug podem ser encontrados na [documentação](./docs).
+
+A tabela de teclas e os atalhos estão em [docs/controles.md](./docs/controles.md).
 
 
 ## Referências
@@ -38,7 +40,7 @@ Arquivos binários pra testes podem ser encontrados na [documentação](./docume
 ### Processo de pesquisa
 
 1. [Estudo dos opcodes do CHIP-8](https://en.wikipedia.org/wiki/CHIP-8#Opcode_table).
-2. Aplicação [instrução por instrução](/documentacao/roms/pong/pong-instr.md) da tabela de opcodes em alguns [roms de CHIP-8](/roms).
+2. Aplicação [instrução por instrução](./docs/roms/pong/pong-instr.md) da tabela de opcodes em alguns [roms de CHIP-8](./docs/roms).
 3. Estudo de prática das roms rodando em um [emulador de terceiros](https://github.com/massung/CHIP-8), que possui um sistema de debug.
 
 
