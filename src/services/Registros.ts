@@ -1,20 +1,22 @@
+import type { Dispatch, SetStateAction } from 'react';
+
 export interface IRegistro {
     reg: Array<number>,
-    setter: any
+    setter: Dispatch<SetStateAction<number[]>> | null
 }
 
-let registros: IRegistro = {
+const registros: IRegistro = {
     reg: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     setter: null
 };
 
-export const IniciarRegistradores = function(setter: React.Dispatch<any>) {
+export const IniciarRegistradores = function(setter: Dispatch<SetStateAction<number[]>>) {
     registros.setter = setter;
     UpdateRegistradoresArr([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
 }
 
 export const ReiniciarRegistradores = function() : void {
-    registros.setter(null);
+    registros.setter?.(null as unknown as number[]);
     registros.reg = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     UpdateRegistradoresArr([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
 }
@@ -33,10 +35,10 @@ export const CopiaRegs = function(): number[] {
 
 export const UpdateRegistradores = function(indice: number, valor: number) {
     registros.reg[indice] = valor;
-    registros.setter(registros.reg);
+    registros.setter?.(registros.reg);
 };
 
 export const UpdateRegistradoresArr = function(array: Array<number>) {
-    registros.setter(array);
+    registros.setter?.(array);
     registros.reg = array;
 }

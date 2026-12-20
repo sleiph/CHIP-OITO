@@ -1,15 +1,17 @@
+import type { Dispatch, SetStateAction } from 'react';
+
 /**
  * guarda os valores da memória do chip 8, incluindo os transferidos do cartucho
  */
 export interface IMemoria {
     Indice: number,
     Subrotinas: Array<number>,
-    rom: any[], //R TODO: arrumar esse tipo
-    pos: number[] | null, //R TODO: arrumar esse tipo
-    setter: any
+    rom: number[],
+    pos: number[] | null,
+    setter: Dispatch<SetStateAction<number>> | null
 }
 
-let memoria: IMemoria = {
+const memoria: IMemoria = {
     Indice: 0x200,
     Subrotinas: [],
     rom: [],
@@ -56,7 +58,7 @@ const fonte: Uint8Array = new Uint8Array([
  * Recebe um buffer da rom e carrega as instruções na memoria,
  * transforma o arquivo em instrucoes
  */
-export const IniciarMemoria = function (rom: ArrayBuffer, setter: any) {
+export const IniciarMemoria = function (rom: ArrayBuffer, setter: Dispatch<SetStateAction<number>>) {
     memoria.rom = [...new Uint8Array(rom)];
     memoria.pos = CriaPosicoes(memoria.rom);
     memoria.setter = setter;
@@ -67,7 +69,7 @@ export const ReiniciarMemoria = function() : void  {
     memoria.Subrotinas = [];
     memoria.rom = [];
     memoria.pos = []; //fazendo o emulador ir de f (literalmente)
-    memoria.setter(null);
+    memoria.setter?.(null as unknown as number);
     UpdateIndice(0x200);
 }
 
@@ -75,9 +77,9 @@ export const ReiniciarMemoria = function() : void  {
  * converte o buffer inicial pra um array de bytes (ex.:'00100100')
  * e cria as posições da memória
  */
-export const CriaPosicoes = function (buffer: any[]) { //R TODO: corrigir esse tipo
-    let comeco = Uint8Array.from(new Uint8Array(80), () => 0);
-    let meio = Uint8Array.from(new Uint8Array(352), () => 0);
+export const CriaPosicoes = function (buffer: number[]) {
+    const comeco = Uint8Array.from(new Uint8Array(80), () => 0);
+    const meio = Uint8Array.from(new Uint8Array(352), () => 0);
     return [...comeco, ...fonte, ...meio, ...buffer];
 };
 
@@ -87,11 +89,11 @@ export const GetIndice = function (): number {
 
 export const UpdateIndice = function (x: number) {
     memoria.Indice = x;
-    memoria.setter(memoria.Indice);
+    memoria.setter?.(memoria.Indice);
 };
 
 export const SubrotinaPop = function (): number {
-    let result = memoria.Subrotinas.pop();
+    const result = memoria.Subrotinas.pop();
     if (result == undefined)
         return -1;
     return result;
@@ -133,7 +135,7 @@ export const getSprites = function (n: number): number[] {
     return memoria.pos.slice(memoria.Indice, memoria.Indice+n)
 }
 
-export const getMapaMemoria = () => memoria.rom.reduce((acc: any, _curr: any, i: number) => {
+export const getMapaMemoria = () => memoria.rom.reduce<number[][]>((acc, _curr, i) => {
     if (i%2 === 0) {
         acc[i+0x200] = ([memoria.rom[i], memoria.rom[i+1]]);
     }

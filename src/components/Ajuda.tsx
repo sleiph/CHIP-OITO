@@ -172,7 +172,7 @@ function Ajuda({ onClose }: AjudaProps) {
                     <p>O painel de debug mostra informações sobre o emulador, incluindo as instruções executadas e os registradores alterados no momento.</p>
 
                     <h3>IPS</h3>
-                    <p>IPS indica quantas instruções do programa são executadas por segundo e ajuda a acompanhar o desempenho do emulador. O valor atual aparece no painel de debug.</p>
+                    <p>IPS indica quantas Instruções Por Segundo estão sendo executadas. O valor aparece no painel de debug e é esperado que fique entre 200~250.</p>
                     
                 </Content>
             </Dialog>

@@ -16,7 +16,7 @@ const Instrucoes = {
 
     /// ex. Opcode: 00EE
     Retorna : function(): number {
-        let sub = SubrotinaPop();
+        const sub = SubrotinaPop();
         return sub;
     },
 
@@ -46,7 +46,7 @@ const Instrucoes = {
 
     /// ex. Opcode: 7XNN
     setAdd : function(x: number, nn: number): number {
-        let temp = (GetReg(x) + nn) & 0xff;
+        const temp = (GetReg(x) + nn) & 0xff;
         UpdateRegistradores(x, temp);
         return 2;
     },
@@ -59,29 +59,29 @@ const Instrucoes = {
 
     /// ex. Opcode: 8XY1
     setOR : function(x: number, y: number): number {
-        let temp = GetReg(x) | GetReg(y);
+        const temp = GetReg(x) | GetReg(y);
         UpdateRegistradores(x, temp);
         return 2;
     },
 
     /// ex. Opcode: 8XY2
     setAND : function(x: number, y: number): number {
-        let temp = GetReg(x) & GetReg(y);
+        const temp = GetReg(x) & GetReg(y);
         UpdateRegistradores(x, temp);
         return 2;
     },
 
     /// ex. Opcode: 8XY3
     setXOR : function(x: number, y: number): number {
-        let temp = GetReg(x) ^ GetReg(y);
+        const temp = GetReg(x) ^ GetReg(y);
         UpdateRegistradores(x, temp);
         return 2;
     },
 
     /// ex. Opcode: 8XY4
     setAddop : function(x: number, y: number): number {
-        let copia = CopiaRegs();
-        let soma = (copia[x] + copia[y]);
+        const copia = CopiaRegs();
+        const soma = (copia[x] + copia[y]);
         copia[15] = (soma > 0xff) ? 1 : 0;
         copia[x] = soma & 0xff;
         UpdateRegistradoresArr(copia);
@@ -90,7 +90,7 @@ const Instrucoes = {
 
     /// ex. Opcode: 8XY5
     setSubop : function(x: number, y: number): number {
-        let copia = CopiaRegs();
+        const copia = CopiaRegs();
         copia[15] = (copia[x] >= copia[y]) ? 1 : 0; // antigo: copia[15] = (copia[x] > copia[y]) ? 1 : 0;
         copia[x] -= copia[y];
         if (copia[x] < 0) 
@@ -101,7 +101,7 @@ const Instrucoes = {
 
     /// ex. Opcode: 8XY6
     setRightShift : function(x: number/*, y: number*/): number { //falta arrumar isso aq
-        let copia = CopiaRegs();
+        const copia = CopiaRegs();
         //copia[x] = copia[y];
         const lsb = copia[x] & 0x80;
         copia[x] >>= 1;
@@ -112,7 +112,7 @@ const Instrucoes = {
 
     /// ex. Opcode: 8XY7
     setRestop : function(x: number, y: number): number {
-        let copia = CopiaRegs();
+        const copia = CopiaRegs();
         copia[15] = (copia[y] > copia[x]) ? 1 : 0;
         copia[x] = copia[y] - copia[x];
         if (copia[x] < 0)
@@ -123,7 +123,7 @@ const Instrucoes = {
      
     /// ex. Opcode: 8XYE
     setLeftShift : function(x: number): number {
-        let copia = CopiaRegs();
+        const copia = CopiaRegs();
         copia[15] = copia[x] & 0x80;
         copia[x] <<= 1;
         UpdateRegistradoresArr(copia);
@@ -132,7 +132,7 @@ const Instrucoes = {
 
     /// ex. Opcode: CXNN
     setRandom : function(indice: number, valor: number): number {
-        let temp = (Math.floor(Math.random() * 0xff) & valor) & 0xff;
+        const temp = (Math.floor(Math.random() * 0xff) & valor) & 0xff;
         UpdateRegistradores(indice, temp);
         return 2;
     },
@@ -177,10 +177,10 @@ const Instrucoes = {
 
     /// ex. Opcode: DXYN
     Desenha : function (x: number, y: number, n: number) {
-        let vX: number = GetReg(x);
-        let vY: number = GetReg(y);
-        let sprites: number[] = getSprites(n);
-        let vf: number = UpdateDisplay(vX, vY, sprites.map(String)) ? 1 : 0;
+        const vX: number = GetReg(x);
+        const vY: number = GetReg(y);
+        const sprites: number[] = getSprites(n);
+        const vf: number = UpdateDisplay(vX, vY, sprites.map(String)) ? 1 : 0;
         UpdateRegistradores(15, vf);
         return 2;
     },
@@ -246,14 +246,14 @@ const Instrucoes = {
 
     /// ex. Opcode: FX1E
     setAddIndice : function(x: number) {
-        let temp = (GetIndice() + GetReg(x)) & 0xfff;
+        const temp = (GetIndice() + GetReg(x)) & 0xfff;
         UpdateIndice(temp);
         return 2;
     },
 
     /// ex. Opcode: FX29
     registraIndice : function(x: number) {
-        let pos = 0x50 + (GetReg(x) * 5);
+        const pos = 0x50 + (GetReg(x) * 5);
         UpdateIndice(pos);
         return 2;
     },
@@ -277,7 +277,7 @@ const Instrucoes = {
     /// ex. Opcode: FX55
     save : function(x: number) { 
         for (let i = 0; i <= x; i++) {
-            let pos = GetReg(i);
+            const pos = GetReg(i);
             setIndicePos(i, pos);
         }
         return 2;
@@ -285,7 +285,7 @@ const Instrucoes = {
 
     /// ex. Opcode: FX65
     load : function(x: number) {
-        let copia = CopiaRegs();
+        const copia = CopiaRegs();
         for (let i = 0; i <= x; i++)
             copia[i] = getIndicePos(i);
         UpdateRegistradoresArr(copia);

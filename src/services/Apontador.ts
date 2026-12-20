@@ -5,6 +5,8 @@ import Disassembler from "./Disassembler";
 import { isJogando, isProximoInput, setProximoInput } from "./Inputs";
 import { getPos } from "./Memoria";
 
+import type { Dispatch, SetStateAction } from 'react';
+
 export interface IApontador {
   atual: number,
   // delay entre instruções em milisegundos
@@ -12,7 +14,7 @@ export interface IApontador {
   intervalo: ReturnType<typeof setInterval> | null
 }
 
-let apontador: IApontador = {
+const apontador: IApontador = {
   atual: 0x200,
   velocidade: 0,
   intervalo: null
@@ -32,7 +34,7 @@ const pararIntervalo = function () {
 /**
    * Começa a executar as instruções gravadas na memória
    */
-export const IniciarApontador = function (setInstrucao: any) {
+export const IniciarApontador = function (setInstrucao: Dispatch<SetStateAction<number>>) {
   apontador.atual = 0x200;
   pararIntervalo();
   apontador.intervalo = setInterval(
@@ -40,7 +42,7 @@ export const IniciarApontador = function (setInstrucao: any) {
   );
 }
 
-export const ReiniciarApontador = function () : any {
+export const ReiniciarApontador = function (): void {
   apontador.atual = 0x200;
   pararIntervalo();
 }
@@ -48,7 +50,7 @@ export const ReiniciarApontador = function () : any {
 let instructionUpdateTimeout: number | null = null;
 let lastInstructionValue = 0;
 
-function batchedInstructionUpdate(setInstrucao: any, value: number) {
+function batchedInstructionUpdate(setInstrucao: Dispatch<SetStateAction<number>>, value: number) {
   if (instructionUpdateTimeout !== null) {
     clearTimeout(instructionUpdateTimeout);
   }
@@ -60,9 +62,9 @@ function batchedInstructionUpdate(setInstrucao: any, value: number) {
   }, 0);
 }
 
-function aponta(setInstrucao: any) {
+function aponta(setInstrucao: Dispatch<SetStateAction<number>>) {
   if (isJogando() || isProximoInput()) {
-    let indice = apontador.atual
+    const indice = apontador.atual
     const byteAtual = getPos(indice);
     const byteSeguinte = getPos(indice+1);
     

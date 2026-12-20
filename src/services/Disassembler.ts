@@ -6,7 +6,7 @@ import Instrucoes from './Instrucoes';
  * https://en.wikipedia.org/wiki/CHIP-8
  */
 function Disassembler(indice: number, inst1: number, inst2: number) {
-  let op =inst1 >> 4,   // primeira posicao da instrucao
+  const op =inst1 >> 4,   // primeira posicao da instrucao
       x = inst1 & 0xf,  // segunda posicao
       y = inst2 >> 4,   // terceira posicao
       n = inst2 & 0xf;  // quarta posicao

@@ -1,17 +1,19 @@
 /**
  * Controla todas as ações relacionadas à tela do jogo
  */
+import type { Dispatch, SetStateAction } from 'react';
+
 export interface IDisplay {
     original: Array<Array<number>>,
     pixels: Array<Array<number>>,
-    setter: any,
+    setter: Dispatch<SetStateAction<number[][]>> | null,
     debug: boolean,
     ajuda: boolean,
     cor: string[],
     temas: string[][],
 }
 
-let display: IDisplay = {
+const display: IDisplay = {
     original: Array.from(Array(32), () => Array.from(Array(64), () => 0)),
     pixels: Array.from(Array(32), () => Array.from(Array(64), () => 0)),
     setter: null,
@@ -22,7 +24,7 @@ let display: IDisplay = {
 }
 
 // Dirty rectangle tracking pra melhorar a performance
-let dirtyRect = {
+const dirtyRect = {
     minX: 64,
     minY: 32,
     maxX: -1,
@@ -33,7 +35,7 @@ let dirtyRect = {
 let updateTimeout: number | null = null;
 let precisaUpdate = false;
 
-export const IniciarDisplay = function(setter: any) {
+export const IniciarDisplay = function(setter: Dispatch<SetStateAction<number[][]>>) {
     display.setter = setter;
     LimpaTela();
 }

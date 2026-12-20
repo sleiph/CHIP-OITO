@@ -60,7 +60,6 @@ Som por [qubodup](https://freesound.org/people/qubodup/sounds/67619/).
 ### Melhorias
 
 * melhorar o teclado virtual pra celular
-* remover todos esses 'any'
 * dependendo da ROM carregada, mostrar as teclas vinculadas
 * melhorar a documentação das duas ROMs
 

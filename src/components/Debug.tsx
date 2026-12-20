@@ -20,10 +20,10 @@ export const OPDiv = styled.div`
   border: 4px solid #f20553;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
 `;
-const ArrowButton: any = styled.input`
+const ArrowButton = styled.input<{ $rotate: string }>`
   width: 25px;
   height: 25px;
-  transform: rotate(${(props: any) => props.rotate}deg);
+  transform: rotate(${props => props.$rotate}deg);
   &:hover{
     filter: brightness(70%);
   }
@@ -136,7 +136,7 @@ const Instrucao = styled.span<{ $active?: boolean }>`
   color: ${props => props.$active ? '#fff' : '#1e2f45'};
 `;
 
-const showReg = (e : number, reg : any) => { // transfomei em uma função pra deixar style
+const showReg = (e : number, reg : number) => { // transfomei em uma função pra deixar style
   return(
     <Informacao key={e}>
       {'V' + e.toString(16) + ':' + reg.toString(16).padStart(2, '0').toUpperCase()}
@@ -144,7 +144,7 @@ const showReg = (e : number, reg : any) => { // transfomei em uma função pra d
   );
 }
 
-const showInst = (reg: any, x: number) => reg[x].toString(16).padStart(2, '0').toUpperCase(); // assim fica + legivel
+const showInst = (reg: number[], x: number) => reg[x].toString(16).padStart(2, '0').toUpperCase(); // assim fica + legivel
 
 type DebugProps = {
   registradores: number[];
@@ -180,7 +180,7 @@ function Debug({registradores, indice, timers, instrucao, ips, onClose}: DebugPr
       </Titulo>
       <Registradores aria-label="Registradores">
         { 
-          arrayRegistradores.map((reg: any, i: number) => 
+          arrayRegistradores.map((reg: number, i: number) => 
             (i !== undefined) ? showReg(i, reg) : (<></>)
           )
         }
@@ -231,8 +231,8 @@ function Debug({registradores, indice, timers, instrucao, ips, onClose}: DebugPr
         {
           (!isJogando) ? 
             <>
-              <Informacao><ArrowButton type='image' src={arrow} rotate='0'></ArrowButton></Informacao>
-              <Informacao><ArrowButton type='image' src={arrow} rotate='180'></ArrowButton></Informacao> 
+              <Informacao><ArrowButton type='image' src={arrow} $rotate='0'></ArrowButton></Informacao>
+              <Informacao><ArrowButton type='image' src={arrow} $rotate='180'></ArrowButton></Informacao> 
             </>
           : <></>
         } 

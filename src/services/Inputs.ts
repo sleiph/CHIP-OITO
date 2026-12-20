@@ -10,7 +10,7 @@ export interface IInputs {
     apertadas: string[]
 }
 
-let inputs: IInputs = {
+const inputs: IInputs = {
     teclas: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "q", "w", "e", "a", "s", "d"],
     isJogando: true,
     proximo: false,
@@ -34,7 +34,7 @@ export const ToggleJogando = function() {
      */
 export const Teclou = function(tecla: string) {
     inputs.apertando = true;
-    let indice: number = inputs.teclas.indexOf(tecla);
+    const indice: number = inputs.teclas.indexOf(tecla);
     if (indice !== -1 && inputs.apertadas.indexOf(indice.toString()) === -1) {
         inputs.apertadas.push(indice.toString());
     }
@@ -42,7 +42,7 @@ export const Teclou = function(tecla: string) {
 
 export const Soltou = function(tecla: string) {
     inputs.apertando = false;
-    let indice = inputs.teclas.indexOf(tecla);
+    const indice = inputs.teclas.indexOf(tecla);
     if (indice !== -1 && inputs.apertadas.indexOf(indice.toString()) !== -1)
         inputs.apertadas.splice(inputs.apertadas.indexOf(indice.toString()), 1);
 }
@@ -68,7 +68,7 @@ export const setProximoInput = function(val: boolean) {
 }
 
 export const isTeclaApertada = function(tecla: string): boolean {
-    let indice = inputs.teclas.indexOf(tecla);
+    const indice = inputs.teclas.indexOf(tecla);
     if (indice !== -1) {
         return inputs.apertadas.indexOf(indice.toString()) !== -1;
     }

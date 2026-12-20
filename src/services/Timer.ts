@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from 'react';
 import beep from '../assets/67619_beep.flac';
 
 export interface ITimer {
@@ -5,10 +6,10 @@ export interface ITimer {
     ST: number,
     track: HTMLAudioElement,
     velocidade: number,
-    setter: any,
+    setter: Dispatch<SetStateAction<number[]>> | null,
 };
 
-let timer : ITimer = {
+const timer : ITimer = {
     DT: 0,
     ST: 0,
     track: new Audio(beep),
@@ -48,7 +49,7 @@ export const IniciarTimer = function(setter: React.Dispatch<React.SetStateAction
 };
 
 export const ReiniciarTimer = function() {
-    timer.setter(null);
+    timer.setter?.(null as unknown as number[]);
     timer.DT = 0;
     timer.ST = 0;
     updateTimers([0, 0]);
@@ -57,7 +58,7 @@ export const ReiniciarTimer = function() {
 export const updateTimers = function(arr: Array<number>) {
     timer.DT = arr[0];
     timer.ST = arr[1];
-    timer.setter(arr);
+    timer.setter?.(arr);
 };
 
 export const setDelay = function(delay: number) {
