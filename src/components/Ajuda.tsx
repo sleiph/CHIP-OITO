@@ -171,8 +171,8 @@ function Ajuda({ onClose }: AjudaProps) {
                     <h3>Debug</h3>
                     <p>O painel de debug mostra informações sobre o emulador, incluindo as instruções executadas e os registradores alterados no momento.</p>
 
-                    <h3>FPS</h3>
-                    <p>FPS indica quantas imagens são processadas por segundo e ajuda a acompanhar o desempenho. O valor atual aparece no painel de debug.</p>
+                    <h3>IPS</h3>
+                    <p>IPS indica quantas instruções do programa são executadas por segundo e ajuda a acompanhar o desempenho do emulador. O valor atual aparece no painel de debug.</p>
                     
                 </Content>
             </Dialog>

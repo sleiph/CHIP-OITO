@@ -6,7 +6,7 @@ import Header from './components/Header';
 import Teclado from './components/Teclado';
 import TelaCanvas from './components/TelaCanvas';
 
-import { IniciarApontador } from './services/Apontador';
+import { IniciarApontador, getInstrucoesExecutadas } from './services/Apontador';
 import { IniciarDisplay, getPixelsDisplay, setAjudaDisplay, setDebugDisplay, isAjuda, isDebug, mudarCor, toggleAjuda, toggleDebug } from './services/Display';
 import { Soltou, Teclou, isApertando, ToggleJogando, setProximoInput } from './services/Inputs';
 import { IniciarMemoria } from './services/Memoria';
@@ -32,9 +32,8 @@ function App() {
   const [ajuda, setAjuda] = useState(false);
   const [debug, setDebug] = useState(false);
   const [disable, setDisable] = useState(false);
-  const [fps, setFps] = useState(0);
-  const fpsRef = useRef(0); //atualiza o fps
-  const lastfpsRef = useRef(performance.now());
+  const [ips, setIps] = useState(0);
+  const ipsRef = useRef({ total: 0, tempo: performance.now() });
 
   // ainda não tá inciando direito, teria q zerar todas
   // as variaveis antes de voltar do começo
@@ -112,23 +111,17 @@ function App() {
     };
   }, [ajuda, debug]);
 
+  // IPS: instruções executadas por segundo, medido a cada 1s
   useEffect(() => {
-    const calculaFPS = () => {
+    const id = setInterval(() => {
       const agora = performance.now();
-      fpsRef.current += 1;
-
-      if (agora - lastfpsRef.current >= 1000) {
-        setFps(Math.round((fpsRef.current * 1000) / (agora - lastfpsRef.current)));
-        fpsRef.current = 0;
-        lastfpsRef.current = agora;
-      }
-      requestAnimationFrame(calculaFPS);
-    };
-
-    const animationId = requestAnimationFrame(calculaFPS);
-    
-    // Cleanup on unmount
-    return () => cancelAnimationFrame(animationId);
+      const total = getInstrucoesExecutadas();
+      const ref = ipsRef.current;
+      setIps(Math.round(((total - ref.total) * 1000) / (agora - ref.tempo)));
+      ref.total = total;
+      ref.tempo = agora;
+    }, 1000);
+    return () => clearInterval(id);
   }, []);
 
   return (
@@ -147,7 +140,7 @@ function App() {
             indice={indice}
             timers={timers}
             instrucao={instrucao}
-            fps={fps}
+            ips={ips}
             onClose={handleDebug}
           />
         )

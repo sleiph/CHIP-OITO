@@ -51,8 +51,6 @@ Som por [qubodup](https://freesound.org/people/qubodup/sounds/67619/).
 
 ### Bugs
 
-* parece que toda vez que reinicia a ROM, a velocidade de execução aumenta
-* bem suspeito o FPS estar sempre travado em 60
 * Arrumar a função 8XY6.
 * Fazer o emulador passar nos testes avançados (10 a 24).
 * (Pong) as vezes o som não toca

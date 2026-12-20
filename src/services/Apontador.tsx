@@ -9,18 +9,23 @@ export interface IApontador {
   atual: number,
   // delay entre instruções em milisegundos
   velocidade: number,
-  intervalo: any
+  intervalo: ReturnType<typeof setInterval> | null
 }
 
 let apontador: IApontador = {
   atual: 0x200,
   velocidade: 0,
-  intervalo: function(setInstrucao: any, velocidade: number) {
-    setInterval(
-      function() {
-        aponta(setInstrucao);
-      }, velocidade
-    )
+  intervalo: null
+}
+
+// total de instruções executadas desde o início (usado pra calcular o IPS)
+let instrucoesExecutadas = 0;
+export const getInstrucoesExecutadas = () => instrucoesExecutadas;
+
+const pararIntervalo = function () {
+  if (apontador.intervalo !== null) {
+    clearInterval(apontador.intervalo);
+    apontador.intervalo = null;
   }
 }
 
@@ -29,13 +34,15 @@ let apontador: IApontador = {
    */
 export const IniciarApontador = function (setInstrucao: any) {
   apontador.atual = 0x200;
-  clearInterval(apontador.intervalo);
-  apontador.intervalo(setInstrucao);
+  pararIntervalo();
+  apontador.intervalo = setInterval(
+    () => aponta(setInstrucao), apontador.velocidade
+  );
 }
 
 export const ReiniciarApontador = function () : any {
   apontador.atual = 0x200;
-  clearInterval(apontador.intervalo);
+  pararIntervalo();
 }
 
 let instructionUpdateTimeout: number | null = null;
@@ -61,6 +68,7 @@ function aponta(setInstrucao: any) {
     
     apontador.atual = Disassembler(indice, byteAtual, byteSeguinte);
     setProximoInput(false);
+    instrucoesExecutadas++;
 
     batchedInstructionUpdate(setInstrucao, apontador.atual);
   }

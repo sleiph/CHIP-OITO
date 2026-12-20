@@ -151,11 +151,11 @@ type DebugProps = {
   indice: number;
   timers: number[];
   instrucao: number;
-  fps: number;
+  ips: number;
   onClose: () => void;
 }
 
-function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugProps ) {
+function Debug({registradores, indice, timers, instrucao, ips, onClose}: DebugProps ) {
   
   const mapa = getMapaMemoria(); //vc tinha declarado como variável, burrao
   const arrayRegistradores = Object.values(registradores);
@@ -227,7 +227,7 @@ function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugPr
         <Informacao>{'I:' + indice.toString(16).padStart(3, '0').toUpperCase()}</Informacao>
         <Informacao>{'DT:' + timers[0].toString(16).padStart(2, '0').toUpperCase()}</Informacao>
         <Informacao>{'ST:' + timers[1].toString(16).padStart(2, '0').toUpperCase()}</Informacao>
-        <Informacao>{fps} FPS</Informacao> 
+        <Informacao>{ips} IPS</Informacao> 
         {
           (!isJogando) ? 
             <>
