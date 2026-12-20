@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { getMapaMemoria } from '../services/Memoria';
 import { isJogando } from '../services/Inputs';
@@ -159,6 +160,17 @@ function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugPr
   const mapa = getMapaMemoria(); //vc tinha declarado como variável, burrao
   const arrayRegistradores = Object.values(registradores);
   const tamanhoMapaDebug = 60;
+  const listaRef = useRef<HTMLDivElement>(null);
+
+  // Rola apenas a lista (não a página) para centralizar a instrução selecionada
+  useEffect(() => {
+    const lista = listaRef.current;
+    const ativa = lista?.querySelector<HTMLElement>('[data-ativa="true"]');
+    if (!lista || !ativa) return;
+    const l = lista.getBoundingClientRect();
+    const a = ativa.getBoundingClientRect();
+    lista.scrollTop += (a.top - l.top) - (l.height - a.height) / 2;
+  }, [instrucao]);
 
   return (
     <OPDiv>
@@ -178,7 +190,7 @@ function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugPr
         <div><kbd>P</kbd><span>Pausar ou retomar a execução</span></div>
         <div><kbd>→</kbd><span>Avançar uma instrução</span></div>
       </Atalhos>
-      <Instrucoes>
+      <Instrucoes ref={listaRef}>
         { 
           instrucao - tamanhoMapaDebug > 0 && (
             <Instrucao>
@@ -192,7 +204,7 @@ function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugPr
             .map((reg: Array<number>, i: number) => {
               const index = Math.max(0, instrucao - tamanhoMapaDebug) + i;
               return(
-                <Instrucao key={index} $active={instrucao===index}>
+                <Instrucao key={index} $active={instrucao===index} data-ativa={instrucao===index}>
                 {
                   (index !== undefined) ?
                     <Informacao>{"0x" + index.toString(16) + ':' + showInst(reg, 0)  + showInst(reg, 1)}</Informacao>
@@ -215,7 +227,7 @@ function Debug({registradores, indice, timers, instrucao, fps, onClose}: DebugPr
         <Informacao>{'I:' + indice.toString(16).padStart(3, '0').toUpperCase()}</Informacao>
         <Informacao>{'DT:' + timers[0].toString(16).padStart(2, '0').toUpperCase()}</Informacao>
         <Informacao>{'ST:' + timers[1].toString(16).padStart(2, '0').toUpperCase()}</Informacao>
-        <Informacao>{fps}</Informacao> 
+        <Informacao>{fps} FPS</Informacao> 
         {
           (!isJogando) ? 
             <>
