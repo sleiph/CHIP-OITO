@@ -43,4 +43,24 @@ Os valores estão definidos em [`src/services/Inputs.ts`](../src/services/Inputs
 
 ## Teclas por ROM
 
-As teclas usadas por cada jogo ainda não foram documentadas. A lista é uma das melhorias previstas no [README](../README.md).
+### Pong
+
+Extraído das instruções `E0 A1` da ROM (veja [pong-instr.md](./roms/pong/pong-instr.md)).
+
+| Jogador | Ação | Tecla do CHIP-8 | Tecla no emulador |
+|---------|------|:---------------:|:-----------------:|
+| 1 (esquerda) | Subir | `1` | `1` |
+| 1 (esquerda) | Descer | `4` | `4` |
+| 2 (direita) | Subir | `C` | `E` |
+| 2 (direita) | Descer | `D` | `A` |
+
+### Tetris
+
+Extraído das instruções `E0 A1` e `E2 9E` da ROM (veja [tetris-instr.md](./roms/tetris/tetris-instr.md)).
+
+| Ação | Tecla do CHIP-8 | Tecla no emulador |
+|------|:---------------:|:-----------------:|
+| Mover pra esquerda | `5` | `5` |
+| Mover pra direita | `6` | `6` |
+| Girar | `4` | `4` |
+| Descer mais rápido | `7` | `7` |

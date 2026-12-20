@@ -60,7 +60,7 @@ goto 21A
 #### 2
 ##### 0
 C7 17
-V7 = rand(0,255) & 17
+V7 = rand(0,255) & 0x17
 ##### 2
 77 08
 V7 += 8
@@ -78,7 +78,7 @@ A2 EA
 I = 2EA
 ##### C
 DA B6
-draw(Va, Bb, 6)
+draw(Va, Vb, 6)
 ##### E
 DC D6
 draw(Vc, Vd, 6)
@@ -300,7 +300,7 @@ V6 = 03
 V8 = FE
 ##### 4
 33 01
-if (V3 = 01) then skip next
+if (V3 == 01) then skip next
 ##### 6
 68 02
 V8 = 02
@@ -312,7 +312,7 @@ goto 216
 V9 += FF
 ##### C
 49 FE
-if (V9 == FE) then skip next
+if (V9 != FE) then skip next
 ##### E
 69 FF
 V9 = FF
@@ -385,42 +385,50 @@ draw(V4, V5, 5)
 ##### 8 - fim da funcao que desenha o placar
 00 EE
 return
-##### A
+##### A - sprite da raquete (6 linhas de 80)
 80 80
-V0 = V8
 ##### C
 80 80
-V0 = V8
 ##### E
 80 80
-V0 = V8
 
 #### F
-##### 0
+##### 0 - sprite da bola (1 linha: 80); o 00 seguinte (2F1) é preenchimento
 80 00
-V0 = V0
-##### 2
+##### 2 - área de trabalho do BCD do placar (2F2 a 2F4); não é instrução
 00 00
-
 ##### 4
 00 00
 
 
+## Teclas
+
+As instruções `E0 A1` (`if (!key(V0)) then skip next`, pula a próxima instrução se a tecla **não** estiver apertada) aparecem em 232, 238, 244 e 24A. Cada uma é precedida por `V0 = <tecla>`:
+
+| `V0 =` em | Tecla do CHIP-8 | Tecla no emulador | Efeito |
+|:--------:|:---------------:|:-----------------:|--------|
+| 230 | `1` | `1` | Jogador 1 sobe (`Vb += FE`, ou seja, -2) |
+| 236 | `4` | `4` | Jogador 1 desce (`Vb += 02`) |
+| 242 | `C` | `E` | Jogador 2 sobe (`Vd += FE`) |
+| 248 | `D` | `A` | Jogador 2 desce (`Vd += 02`) |
+
+Depois de mover, a posição y da raquete é limitada com `& 1F` (23C a 23E e 24E a 250), então ela dá a volta na tela em vez de parar na borda.
+
 ## Variáveis
 
-V0 - 
-V1 - 
-V2 - 
-V3 - 
+V0 - temporário (tecla testada, diferença de y entre bola e raquete)
+V1 - temporário (tamanho de cada zona de rebatida da raquete = 02; dígito das dezenas do placar em 2D4)
+V2 - dígito das unidades do placar (2D4)
+V3 - pontos somados ao placar: 01 quando o jogador 1 perde, 0A quando o jogador 2 perde
 V4 - posicao x dos numeros do placar
 V5 - posicao y dos numeros do placar
 V6 - posicao x da bola
 V7 - posicao y da bola
-V8 - velocidade da bola
-V9 - 
+V8 - velocidade horizontal da bola (02 = direita, FE = esquerda)
+V9 - velocidade vertical da bola (FF = sobe, 01 = desce)
 Va - posição x do jogador 1
 Vb - posição y do jogador 1
 Vc - posição x do jogador 2
 Vd - posição y do jogador 2
-Ve - 
+Ve - placar em decimal: dígito das dezenas = jogador 1, unidades = jogador 2
 Vf - respostas do emulador
