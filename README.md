@@ -47,28 +47,3 @@ A tabela de teclas e os atalhos estão em [docs/controles.md](./docs/controles.m
 ## Créditos
 
 Som por [qubodup](https://freesound.org/people/qubodup/sounds/67619/).
-
-
-## Fazer
-
-### Bugs
-
-* Arrumar a função 8XY6.
-* Fazer o emulador passar nos testes avançados (10 a 24).
-* (Pong) as vezes o som não toca
-* (Tetris) o jogo trava quando o usuário aperta alguma tecla
-
-
-### Melhorias
-
-* melhorar o teclado virtual pra celular
-* dependendo da ROM carregada, mostrar as teclas vinculadas
-* melhorar a documentação das duas ROMs
-
-
-### Extras
-
-* adicionar uma rom de demonstração (sem direitos autorais de ninguém)
-* Poder mudar o valor de qualquer registrador a qualquer momento
-* Mostrar pro usuário um pseudo-código das instruções no cartucho
-* adicionar uma interface de debug, com breakpoints e step-through
