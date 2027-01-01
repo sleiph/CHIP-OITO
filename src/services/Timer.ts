@@ -5,7 +5,6 @@ export interface ITimer {
     DT: number,
     ST: number,
     track: HTMLAudioElement,
-    velocidade: number,
     setter: Dispatch<SetStateAction<number[]>> | null,
 };
 
@@ -13,7 +12,6 @@ const timer : ITimer = {
     DT: 0,
     ST: 0,
     track: new Audio(beep),
-    velocidade: 16,
     setter: null
 };
 
@@ -28,23 +26,10 @@ export const IniciarTimer = function(setter: React.Dispatch<React.SetStateAction
     }
     
     timerInterval = setInterval(() => {
-        if (timer.DT!==0 || timer.ST!==0) {
-            if (timer.DT > 0)
-                timer.DT-=timer.velocidade;
-            else
-                timer.DT = 0;
-            if (timer.ST > 0) {
-                timer.ST-=timer.velocidade;
-                if (!isTocando(timer.track))
-                    timer.track.play();
-            } else {
-                timer.ST = 0;
-            }
-            updateTimers([timer.DT, timer.ST]);
-        } else {
-            if (isTocando(timer.track))
-                timer.track.pause();
-        }
+        if (timer.DT === 0 && timer.ST === 0)
+            return;
+        // cada tick desconta 1 dos timers
+        updateTimers([Math.max(timer.DT - 1, 0), Math.max(timer.ST - 1, 0)]);
     }, 1000/60); // 60Hz padrao do CHIP-8
 };
 
@@ -59,6 +44,25 @@ export const updateTimers = function(arr: Array<number>) {
     timer.DT = arr[0];
     timer.ST = arr[1];
     timer.setter?.(arr);
+
+    // o som toca enquanto ST for maior que zero
+    if (timer.ST > 0)
+        tocarSom();
+    else
+        pararSom();
+};
+
+const tocarSom = function() {
+    if (!isTocando(timer.track))
+        // play() é rejeitado se o som for pausado antes de começar
+        timer.track.play().catch(() => {});
+};
+
+const pararSom = function() {
+    if (isTocando(timer.track)) {
+        timer.track.pause();
+        timer.track.currentTime = 0; // o proximo beep começa do inicio
+    }
 };
 
 export const setDelay = function(delay: number) {
