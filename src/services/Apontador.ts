@@ -51,11 +51,12 @@ let instructionUpdateTimeout: number | null = null;
 let lastInstructionValue = 0;
 
 function batchedInstructionUpdate(setInstrucao: Dispatch<SetStateAction<number>>, value: number) {
-  if (instructionUpdateTimeout !== null) {
-    clearTimeout(instructionUpdateTimeout);
-  }
-  
   lastInstructionValue = value;
+
+  // reagendar a cada instrução adiaria a atualização pra sempre
+  if (instructionUpdateTimeout !== null)
+    return;
+
   instructionUpdateTimeout = setTimeout(() => {
     setInstrucao(lastInstructionValue);
     instructionUpdateTimeout = null;

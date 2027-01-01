@@ -32,7 +32,7 @@ const dirtyRect = {
     isDirty: false
 }
 
-let updateTimeout: number | null = null;
+let frameAgendado: number | null = null;
 let precisaUpdate = false;
 
 export const IniciarDisplay = function(setter: Dispatch<SetStateAction<number[][]>>) {
@@ -54,12 +54,7 @@ export const LimpaTela = function() {
     dirtyRect.isDirty = true;
     
     precisaUpdate = true;
-    
-    if (updateTimeout !== null) {
-        clearTimeout(updateTimeout);
-    }
-    
-    updateTimeout = requestAnimationFrame(processDisplayUpdate);
+    agendarUpdate();
 }
 
 export const SetaPixel = function(x: number, y: number) {
@@ -87,7 +82,15 @@ const processDisplayUpdate = function() {
         dirtyRect.isDirty = false;
         precisaUpdate = false;
     }
-    updateTimeout = null;
+    frameAgendado = null;
+}
+
+// no máximo um frame agendado por vez: ele já desenha o estado mais recente.
+// (o id do requestAnimationFrame não pode ir pro clearTimeout, que cancelaria
+// um setInterval qualquer com o mesmo número)
+const agendarUpdate = function() {
+    if (frameAgendado === null)
+        frameAgendado = requestAnimationFrame(processDisplayUpdate);
 }
 
 export const UpdateDisplay = function(x: number, y: number, sprites: string[]): boolean {
@@ -106,11 +109,7 @@ export const UpdateDisplay = function(x: number, y: number, sprites: string[]): 
     
     if (dirtyRect.isDirty) {
         precisaUpdate = true;
-        
-        if (updateTimeout !== null)
-            clearTimeout(updateTimeout);
-        
-        updateTimeout = requestAnimationFrame(processDisplayUpdate);
+        agendarUpdate();
     }
     
     return isUnset;
